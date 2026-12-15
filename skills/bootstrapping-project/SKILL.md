@@ -14,7 +14,8 @@ disable-model-invocation: true
    - `data/raw/` storage path (create the symlink; never copy raw data in);
    - anything for "Top of mind".
 4. **Fill in `CLAUDE.md`**, replace the `<placeholders>`, and delete unused template comments.
-5. **Finish:** run `just sync && just hooks`, then `./lab-conventions/deploy.sh --check` once more; tell the user to run `/context` in their next session to confirm CORE.md loads.
+5. **Companion tooling (optional):** mention that the lab recommends the `superpowers` plugin for engineering process and relies on the built-in `/dataviz` skill for chart mechanics (`lab-conventions/reference/agent-tooling.md` has the install commands and the precedence note). Do not install anything without the user's yes.
+6. **Finish:** run `just sync && just hooks`, then `./lab-conventions/deploy.sh --check` once more; tell the user to run `/context` in their next session to confirm CORE.md loads.
 
 ## Migrating a v2 project (pre-v3 numbered layout)
 

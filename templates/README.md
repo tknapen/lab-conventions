@@ -12,6 +12,7 @@ entries are never removed).
 | `pyproject.toml` | `./pyproject.toml` | `reference/packaging.md` |
 | `gitignore` | `./.gitignore` | `reference/project-layout.md` |
 | `pre-commit-config.yaml` | `./.pre-commit-config.yaml` | `reference/code-quality.md` |
+| `results_notebook.py` | `./notebooks/TEMPLATE_results.py` | `skills/interpretation-dashboards/` (six-slot results format; copy, don't edit) |
 | `settings.json` | `./.claude/settings.json` | deny rules + PreToolUse hook wiring |
 | `hooks/block_protected_writes.py` | referenced in place (vendored path) | deterministic deny: `data/raw/**`, lockfiles |
 

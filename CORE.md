@@ -91,11 +91,12 @@ If a fork is demonstrably inconsequential (result identical across options), sho
 |---|---|
 | Finalizing / stating any result, statistic, or null | `reporting-results` skill (auto) |
 | Making a headline claim or go/no-go call | `checking-robustness` skill (auto) |
-| Building a headline / final figure or results notebook | `interpretation-dashboards` + `scientific-figures` skills (auto) |
+| Building a headline / final figure or results notebook (fixed six-slot section format) | `interpretation-dashboards` + `scientific-figures` skills (auto) |
 | Resolving a fork or ending an analysis session | `logging-decisions` skill (auto) |
 | Saving intermediate/derived data, choosing formats | `persisting-data` skill (auto) |
 | Editing `notebooks/**`, `tests/**`, `workflow/**` | matching rule loads automatically |
 | Setting up env / packaging / layout / commands / releasing | `lab-conventions/reference/*.md` (read the one you need) |
 | Wanting to deviate from any of this | `lab-conventions/reference/when-to-deviate.md` |
+| Choosing companion agent tooling (`superpowers`, `/dataviz`) | `lab-conventions/reference/agent-tooling.md` |
 
 Prior-art sources for the reasoning principles: `lab-conventions/REFERENCES.md`.

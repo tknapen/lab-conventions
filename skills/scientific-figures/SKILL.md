@@ -312,6 +312,10 @@ Before saving and presenting the figure, step back and verify:
 
 A figure that passes these five checks is done. Spines, palettes, and tick marks are how the figure earns the right to be looked at — but they don't make the figure say anything.
 
+## Companion: the built-in `/dataviz` skill
+
+For chart-form choice (which encoding fits the data), colour-system validation (its runnable palette validator governs categorical colour choices), and dashboard layout — especially HTML/interactive outputs — the built-in `/dataviz` skill applies alongside this one. This house style governs publication matplotlib panel craft and wins on conflicts (typography, despining, physical size). Composition of headline figures and the results-notebook format: `interpretation-dashboards` skill.
+
 ## When to deviate
 
 Style serves communication, not the other way around. Deviate when:

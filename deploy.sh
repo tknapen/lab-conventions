@@ -41,7 +41,8 @@ if [ "$MODE" = "deploy" ]; then
   # 2) Templates for missing files only — never overwrite
   # "dst:template" pairs — no associative array, macOS ships bash 3.2
   for pair in justfile:justfile pyproject.toml:pyproject.toml .gitignore:gitignore \
-              .pre-commit-config.yaml:pre-commit-config.yaml CLAUDE.md:CLAUDE.md; do
+              .pre-commit-config.yaml:pre-commit-config.yaml CLAUDE.md:CLAUDE.md \
+              notebooks/TEMPLATE_results.py:results_notebook.py; do
     dst="${pair%%:*}"; tpl="${pair#*:}"
     if [ -e "$dst" ]; then skip "file $dst"; else cp "$CONV_DIR/templates/$tpl" "$dst"; note "created $dst"; fi
   done
