@@ -17,3 +17,12 @@ the full SKILL.md only when its trigger fires (progressive disclosure).
 `scientific-figures` is adapted from Gilles de Hollander's skill
 (<https://github.com/Gilles86/gilles-claude-skills>): the PyMC/bauer posterior
 section is omitted; `references/figure_types.md` is included.
+
+## External stable tools (not vendored)
+
+| Tool | Role | Pointer |
+|---|---|---|
+| `/dataviz` (built-in) | chart form, colour system + palette validator, dashboard layout | referenced from `interpretation-dashboards` and `scientific-figures` |
+| `superpowers` (obra plugin) | engineering process: brainstorming, plans, TDD, systematic debugging | install + precedence in `../reference/agent-tooling.md` |
+
+Lab skills outrank both on anything science-conduct.

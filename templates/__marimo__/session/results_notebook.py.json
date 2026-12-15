@@ -1,0 +1,152 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.26.1",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "bf9b30f3b66a27544fc89498cd5e7b9d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"_1\"><Title: the question this notebook answers></h1>\n<span class=\"paragraph\"><strong>exploratory</strong> \u00b7 regime A (low-n / high-trial) \u00b7 commit <code>&lt;sha&gt;</code> \u00b7 <YYYY-MM-DD> \u00b7\ndataset <code>&lt;name / version&gt;</code> \u00b7 <author></span>\n<span class=\"paragraph\"><strong>Context.</strong> <Two or three sentences: what question, which data, which model \u2014\nwritten for a colleague who missed the last three meetings.></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "9bf1f249196f065b60cc261dfb8ddbb1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"in-brief\">In brief</h2>\n<ol>\n<li><Section 1 headline \u2014 a full sentence stating what was observed.></li>\n<li><Section 2 headline.></li>\n<li><Synthesis: what they add up to, and the fork that remains.></li>\n</ol></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "3e7def834023c15c0bf34662baea7ed7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"observation-sentence-eg-reversal-response-is-larger-in-v1-than-v4-in-all-six-subjects\">&lt;Observation sentence: e.g. \"Reversal response is larger in V1 than V4 in all six subjects\"&gt;</h2>\n<span class=\"paragraph\"><code>exploratory</code> \u00b7 <code>as expected</code></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "63b8863c1393c510d7868be82d42a9f0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Question.</strong> <What this section asks.></span>\n<span class=\"paragraph\"><strong>Expectation (pre-run).</strong> <One short paragraph for a gate run: what the run is\nfor and what outcome would change the reading. Numbered predictions only at the\nclaim tier.></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "aac77989edbef0fc7b42c63e6d128685",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><em>Dashboard placeholder \u2014 schematic row (every competing hypothesis, null and underpowered included) above the real result, rendered by the same <code>src/</code> plot function; auto-derived verdict highlighted.</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "d8151aa5246a60412f30cd971c55820a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>How to read this figure.</strong></span>\n<ol>\n<li>Start at <panel / row>: <what each small panel is>.</li>\n<li>Compare <A> with <B>: <what the difference encodes>.</li>\n<li>The key comparison is <X> vs <Y> \u2014 <which outcome means which world>.</li>\n</ol>\n<span class=\"paragraph\"><strong>Metric.</strong> <marimo-tex class=\"arithmatex\">||(\\text{&lt;metric&gt;} = \\ldots||)</marimo-tex> \u2014 <what it measures, its unit, ceiling and\nchance level>. References: &lt;\u2026&gt;.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "21b5cb631439d75c36581eb8956f4e21",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Evidence &amp; caveats.</strong> <Disconfirming evidence first: the control that did not\nfire, the subjects going the other way, the specification where the effect\nvanishes \u2014 each caveat quantified, with its yardstick in the same sentence.></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "947a2e68c230a88ac2df4180dcf87a61",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-accordion data-labels='&#91;&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003ePer-subject views&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;,&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eSpecification curve&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;,&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eControls &amp;amp; diagnostics&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;,&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eMethod notes&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;&#93;' data-multiple='false' data-expanded='&#91;&#93;'><div><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><em><every subject, same encoding as the dashboard></em></span></span></div><div><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><em><the effect across the defensible analytic choices></em></span></span></div><div><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><em><positive and negative controls, fit diagnostics></em></span></span></div><div><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><em><long-form method detail that would break the scan></em></span></span></div></marimo-accordion>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "55c19ff7e28370517ee201d9e23aa701",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Candidate reading.</strong> &lt;\"Consistent with \u2026\" \u2014 plus at least one alternative\nreading and what would distinguish them.&gt;</span>\n<span class=\"paragraph\"><strong>The fork.</strong> (a) <option + consequence> \u00b7 (b) &lt;\u2026&gt; \u00b7 (c) &lt;\u2026&gt;.\nLightly held recommendation: &lt;\u2026&gt;. The call is the user's.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "317f65fd68477f92b0a2b0954568668d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"_1\"><Synthesis headline: what the sections add up to></h2>\n<span class=\"paragraph\"><Short synthesis across sections, then the fork that remains for the project.></span>\n<span class=\"paragraph\">Decision log: <code>docs/notes/&lt;analysis&gt;.log.md</code>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}

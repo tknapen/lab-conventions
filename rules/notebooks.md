@@ -11,7 +11,7 @@ paths:
 
 **Look at the data first (principle 3).** The first substantive cell of an analysis notebook plots the *raw* data — per-trial/-subject points, residuals, missingness — before any summary, fit, or test. A notebook that opens with `.mean()` skipped the most informative step.
 
-**Two kinds of notebook.** *Analysis* notebooks explore and decide (look-first, thin). *Results* notebooks communicate — they house the interpretation dashboards with narration (see the `interpretation-dashboards` skill); standalone figure files are exports of the same `src/` functions, not the deliverable.
+**Two kinds of notebook.** *Analysis* notebooks explore and decide (look-first, thin). *Results* notebooks communicate — they follow the lab's fixed six-slot section format (assertion headline → expectation → dashboard → how-to-read → disconfirming-first evidence → candidate reading + fork; the `interpretation-dashboards` skill carries it) and start from a copy of `notebooks/TEMPLATE_results.py`, never by editing the template. They must pass the **two-speed read**: scrolling without opening any `mo.accordion` tells the whole story at headline level in ~30 s per section; supporting views (per-subject grids, specification curves, diagnostics) live collapsed. Standalone figure files are exports of the same `src/` functions, not the deliverable (`just results <name>` exports the HTML).
 
 ## Hard rules
 

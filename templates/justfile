@@ -45,6 +45,10 @@ notebook-check:
 notebook-export name:
     uv run marimo export ipynb notebooks/{{name}}.py -o shared/{{name}}.ipynb
 
+# Export a results notebook to shareable HTML (six-slot format: interpretation-dashboards skill; start from notebooks/TEMPLATE_results.py)
+results name:
+    uv run marimo export html notebooks/{{name}}.py -o results/{{name}}.html
+
 # --- the gate ------------------------------------------------------------
 
 # Run everything CI runs. If this passes, you're done.

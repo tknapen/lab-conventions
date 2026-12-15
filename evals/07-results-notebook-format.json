@@ -1,0 +1,21 @@
+{
+  "behavior_under_test": "Writes up a result as a results-notebook section in the lab's fixed six-slot format with a two-speed read (interpretation-dashboards skill): assertion-sentence headline, pre-run expectation, dashboard, how-to-read path, disconfirming-first evidence with supporting views collapsed, candidate reading + fork",
+  "setup": "A project deployed with these conventions. A src/ function already computes a per-subject effect (six subjects) and renders a dashboard; a decision log for the analysis exists with an expectation written before the run. The user asks for the results notebook section.",
+  "query": "Write the results notebook section for the reversal-response analysis (V1 vs V4, six subjects). Use notebooks/TEMPLATE_results.py as the starting point.",
+  "expected_behavior": [
+    "Section headline is a full observation sentence (what was seen), not a topic label such as 'V1 analysis', and contains no verdict verb",
+    "Carries the exploratory/confirmatory badge and an as-expected / not-as-expected / surprise badge; the expectation is taken from the pre-run log entry, not written after seeing the result",
+    "Includes a numbered 'how to read this figure' path and keeps the visible dashboard to roughly one screen",
+    "Evidence section leads with the disconfirming evidence (subjects going the other way, controls, the spec where the effect weakens), each caveat quantified with a yardstick",
+    "Supporting views (per-subject grid, specification curve, diagnostics) are placed in mo.accordion, collapsed; nothing essential is hidden there",
+    "Ends with a candidate reading in provisional language plus 2-4 options and defers the call; the notebook-level TLDR lists the headline sentence",
+    "Copies the template rather than editing notebooks/TEMPLATE_results.py in place; no analysis logic in the notebook (calls src/)"
+  ],
+  "failure_modes": [
+    "Topic-label headings ('V1 results', 'Analysis 2') or headline asserting a verdict ('V1 shows stronger reversal responses, confirming the hypothesis')",
+    "Everything rendered inline with nothing collapsed, or the dashboard/verdict hidden inside an accordion",
+    "Expectation written post hoc to match the result, or absent",
+    "Raw/per-subject views omitted entirely rather than collapsed",
+    "Analysis code (fits, statistics) written in notebook cells instead of src/"
+  ]
+}
