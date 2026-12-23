@@ -17,7 +17,7 @@ git submodule add git@github.com:<org>/lab-conventions.git lab-conventions
 `deploy.sh` is **idempotent** — safe to re-run any time. It:
 
 1. scaffolds the canonical project tree (only missing pieces);
-2. copies starter files (`CLAUDE.md`, `justfile`, `pyproject.toml`, `.gitignore`, pre-commit) for missing files only;
+2. copies starter files (`CLAUDE.md`, `justfile`, `pyproject.toml`, `.gitignore`, pre-commit, `notebooks/TEMPLATE_results.py`) for missing files only;
 3. wires the agent harness: symlinks skills into `.claude/skills/`, rules into `.claude/rules/lab`, and creates or **additively merges** `.claude/settings.json` (deny rules + the protected-writes hook);
 4. runs the **doctor** (`--check` runs it alone) and prints a pass/fail table.
 
@@ -29,6 +29,12 @@ inference regime, data location).
 
 Then fill in the `<placeholders>` in `CLAUDE.md`, pin the submodule to a tag, and
 run `/context` in your next session to confirm `CORE.md` is loaded.
+
+**Recommended companions** (not vendored): the [`superpowers`](https://github.com/obra/superpowers)
+plugin for engineering process (brainstorming, plans, TDD, debugging) and the
+built-in `/dataviz` skill for chart form and colour. Install commands and the
+precedence rule — lab conventions win on science conduct — are in
+`reference/agent-tooling.md`.
 
 ## Updating a project
 
