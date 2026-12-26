@@ -1,6 +1,6 @@
 ---
 name: scoping-branches
-description: The branch lifecycle for agent-driven scientific projects, where each git event triggers a duty - plan when a branch opens (charter and decision-log entry), stay in scope and within age and size budgets while working, validate and audit before a merge (branch report, independent auditor), and audit the claim before a result is tagged. Use when the session-start branch status reports over budget, no charter, or an already-merged branch; when the task does not fit the current branch; when creating branches or worktrees; when planning a change larger than the size budget; when opening a pull request or asking for a merge; when a result is about to be shared or tagged; and when triaging old branches.
+description: The branch lifecycle for agent-driven scientific projects, where each git event triggers a duty - plan when a branch opens (charter and decision-log entry), stay in scope and within age and size budgets while working, validate and audit before a merge (branch report, independent auditor), and audit the claim before a result is tagged. Use when the session-start branch status reports over budget, no charter, or an already-merged branch; when the task does not fit the current branch; when creating branches or worktrees; when planning a change larger than the size budget; when opening a pull request or asking for a merge; when a result is about to be shared or tagged; when running parallel agents; and when triaging old branches.
 ---
 
 # Scoping branches
@@ -33,7 +33,7 @@ Log: docs/notes/reversal.log.md
 Start from the fresh trunk with `git fetch origin && git switch --no-track -c <name> origin/main`, then write the charter with `git commit --allow-empty -m "charter: <scope>" -m "Out: …"` and so on (`just branch <name> "<scope>"` does both where the justfile has it). Any branch name works.
 
 - **An analysis branch names its decision log.** The first entry made on the branch holds the question and the expectation, written before the first run (`logging-decisions`). Code-only branches have no `Log:` line.
-- **Slice before you code.** A plan above the size budget is first decomposed into slices that each merge on their own (loader, model function, pipeline rule, results section — each with its tests), one branch and pull request per slice.
+- **Slice before you code.** A plan above the size budget is first decomposed into slices that each merge on their own (loader, model function, pipeline rule, results section — each with its tests), one branch and pull request per slice, merged before the next starts.
 - **Cannot create a branch here** (an assigned branch in a cloud session, a denied command)? Say so. If the assigned branch has nothing unmerged, bring it up to the trunk and write the new charter on it; otherwise leave the new work uncommitted and ask.
 
 ## 2. Work: stay in scope and in budget
@@ -58,4 +58,4 @@ A SessionStart hook prints one `[lab branch status]` line for the current branch
 - **Already merged, or no commits of its own:** start from the fresh trunk.
 - **The task does not fit the charter:** a new branch.
 
-**One worktree per parallel task**, each with its own branch. A new worktree has an empty `lab-conventions` submodule (its session says `NOT LOADED`): run `git submodule update --init && ./lab-conventions/deploy.sh` in it. **A branch is not an archive:** merged branches are deleted; abandoned ones get `git tag archive/<branch> <branch>` first. Deleting a remote branch and pushing tags are the user's to confirm.
+**One worktree per parallel task**, each with its own branch; two tasks that must edit the same function are done in order, not in parallel. A new worktree has an empty `lab-conventions` submodule (its session says `NOT LOADED`): run `git submodule update --init && ./lab-conventions/deploy.sh` in it. **A branch is not an archive:** merged branches are deleted; abandoned ones get `git tag archive/<branch> <branch>` first. Deleting a remote branch and pushing tags are the user's to confirm.

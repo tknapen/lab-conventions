@@ -76,6 +76,8 @@ git switch -q --no-track -c a/log origin/main && git commit -q --allow-empty -m 
 has  "a charter's log with no entry is flagged" "$(st)" 'log: docs/notes/x.log.md.*no committed entry'
 mkdir -p docs/notes && echo "## entry" > docs/notes/x.log.md && commit "log entry"
 out="$(st)"; has "with an entry, the next duty is named" "$out" "branch-auditor"; lacks "and the flag is gone" "$out" "no committed entry"
+git switch -q --no-track -c a/empty origin/main && lines 3 > e.py && git add -A && git commit -q --allow-empty-message -m "" && git commit -q --allow-empty -m "charter: empty first message" -m "Log: none"
+out="$(st)"; has "a commit with an empty message is handled" "$out" 'charter "empty first message"'; lacks "and 'Log: none' names no log" "$out" "log:"
 task a/nocharter && lines 10 > b.py && commit work
 out="$(st)"; has "no charter: asks for one" "$out" "no charter.*Add its charter"; lacks "no charter is not an alarm" "$out" "OVER BUDGET"
 task a/big "big thing" && lines 600 > big.py && commit work

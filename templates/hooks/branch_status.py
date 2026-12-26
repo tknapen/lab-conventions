@@ -86,13 +86,14 @@ def measure(root, trunk, branch, budgets):
            "merged": False, "over": [], "exempt": any(fnmatch.fnmatch(branch, p) for p in budgets["exempt"])}
     if not ahead:
         return row
-    own = [line.split(" ", 2) for line in git(root, "log", "--format=%ct %H %s", trunk + ".." + branch).splitlines()]
+    own = [(line + "  ").split(" ", 2)  # padded: a commit with an empty subject still gives three fields
+           for line in git(root, "log", "--format=%ct %H %s", trunk + ".." + branch).splitlines()]
     row["days"] = int((time.time() - min(int(stamp) for stamp, _, _ in own)) // 86400)
     charter = next((entry for entry in own if entry[2].lower().startswith("charter:")), None)  # the most recent one
     if charter:
         row["charter"] = charter[2][8:].strip()
         named = re.search(r"(?mi)^log:\s*(\S+)", git(root, "show", "-s", "--format=%b", charter[1]))
-        if named:  # an analysis branch names its decision log; an entry made on this branch is its plan
+        if named and named.group(1).lower() != "none":  # the log an analysis branch names; its entry is the plan
             row["log"] = named.group(1)
             row["log_entry"] = bool(git(root, "diff", "--name-only", span, "--", named.group(1)))
     stat = git(root, "diff", "--shortstat", span, "--", ".", *[":(exclude)" + p for p in budgets["exclude"]])

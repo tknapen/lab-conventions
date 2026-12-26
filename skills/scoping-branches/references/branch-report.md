@@ -15,7 +15,10 @@ for, what was delivered and what was checked, without opening the diff.
    do not condense, reword or reorder it. The user asked for a view that is not
    yours, and a summary of it is your selection of what they see. Your own view
    goes after the block, labelled as yours.
-4. No subagent tool in this environment: write the audit yourself, with the
+4. Fix findings in new commits, and say in your notes which commit the auditor
+   saw and what changed since. Run the auditor again when the fixes go beyond
+   what it asked for.
+5. No subagent tool in this environment: write the audit yourself, with the
    auditor's headings, under "Self-audited (no independent auditor available)".
 
 ## Format
