@@ -23,8 +23,10 @@ rationale and prior art: `REFERENCES.md`.
 | `logging-decisions` | | analytic decisions → append-only log |
 | `persisting-data` | | saving derived data: formats, save-vs-recompute |
 | `scientific-figures` | | publication-quality panel craft |
-| `scoping-branches` | | tasks, branches, worktrees, pull requests: merge code / gate claims, charters, budgets, rescue |
+| `scoping-branches` | | the branch lifecycle: plan at open (charter + log), audit at merge (branch report), audit the claim at a result tag; budgets, rescue |
 | `bootstrapping-project` | | `/bootstrapping-project` — deploy the harness |
+| **Agents** | `agents/` → project `.claude/agents/` | when called |
+| `branch-auditor` | | independent, read-only audit before a merge and before a result tag |
 | **Rules** | `rules/` → project `.claude/rules/lab/` | when matching paths are touched |
 | `notebooks.md` | | `notebooks/**` — marimo, thin cells, look-first |
 | `testing.md` | | `tests/**` — pytest, hypothesis, control tests |
@@ -61,4 +63,7 @@ adds branch scope (the `scoping-branches` skill and the session-start branch
 status) and makes both hooks survive an empty submodule — additive; re-run
 `deploy.sh`, which wires the skill and updates the hook registrations. The
 `just branch` / `branch-status` recipes in `reference/commands.md` are optional
-conveniences for existing justfiles; the skill works with plain `git`.
+conveniences for existing justfiles; the skill works with plain `git`. v3.3
+makes the branch lifecycle the trigger for planning and auditing (the branch
+report, the `branch-auditor` agent, result tags) — additive; re-run `deploy.sh`,
+which wires the agent.

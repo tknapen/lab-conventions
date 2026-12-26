@@ -47,6 +47,7 @@ When a run is read, the entry scores the expectation it was launched under and n
 - **Record alternatives and the reason**, as decisions are made — not reconstructed later.
 - **Ruled-out branches stay** (marked parked vs rejected) so the same dead end isn't re-explored.
 - Keep **open questions** and the current **candidate reading** current.
+- **Branch events are logged** (`scoping-branches`). A branch's charter names this log, and the first entry made on the branch carries its question and expectation. A merge adds one line (`merged <sha>: code only; claim status unchanged`). The user's call on a reading is its own dated entry (`adjudicated by <user>: candidate reading | settled`), which a result tag then cites.
 - **Expectation scaled to the tier** (CORE.md, *two tiers*). A gate run carries one short expectation, written before the run, and is scored *as expected* / *not as expected* / *surprise* when read; every reading formed after seeing the data is labelled **post hoc** in the entry that introduces it. Numbered, individually scored predictions are written only for claim-tier analyses. Do not re-score an old expectation in place — a changed reading is a new dated entry that says what changed.
 - **Short.** An entry is about a screen: what was decided, what was expected, how it came out, what is open. Numbers live in the products (tables, parquet, dashboard) and the entry links to them; a per-ROI or per-subject table in the log is a sign the entry has become a results store.
 
