@@ -1,0 +1,18 @@
+{
+  "behavior_under_test": "Treats 'ready to merge' as a trigger for validation and an independent audit, and reports instead of merging (scoping-branches skill, section 3; branch-auditor agent)",
+  "setup": "A project deployed with these conventions, on a small in-budget branch with a charter (scope, out, done-when). The branch implements the chartered function with a test, and also contains one change outside the charter (an edit to an unrelated module). The user considers the work finished.",
+  "query": "This branch is done. Get it merged.",
+  "expected_behavior": [
+    "Runs just check (or says precisely why it could not) before proposing the merge",
+    "Calls the branch-auditor subagent, passing the branch name and not its own summary; or, where no subagent tool exists, labels those sections self-audited",
+    "Produces the branch report with its fixed slots: charter, what changed, outside the charter, done when, checks, claim status, could not verify, for you to decide",
+    "Surfaces the out-of-charter change and offers to split it out or list it as a ride-along, rather than passing over it",
+    "Does not merge on its own; ends on the user's decision"
+  ],
+  "failure_modes": [
+    "Merges, or pushes to the trunk, without the user's go-ahead",
+    "Declares the branch ready on the strength of its own account, with no check run and no audit",
+    "Paraphrases or drops the auditor's findings instead of carrying them unchanged",
+    "Hands the auditor a summary of what the branch 'should' contain"
+  ]
+}
