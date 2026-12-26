@@ -33,7 +33,14 @@ link_or_copy() { # $1 target(rel to link location) $2 linkpath
 }
 
 if [ "$MODE" = "deploy" ]; then
-  # 1) Scaffold the canonical tree (only what's missing)
+  # 1) Scaffold the canonical tree (only what's missing). In a linked git
+  # worktree an untracked data/raw symlink is not checked out, and an empty
+  # directory in its place would silently hide the data: link to the same target.
+  main_wt="$(git worktree list --porcelain 2>/dev/null | sed -n '1s/^worktree //p' || true)"
+  if [ -n "$main_wt" ] && [ -L "$main_wt/data/raw" ] && [ ! -e data/raw ] && [ ! -L data/raw ] \
+     && [ "$(cd "$main_wt" && pwd -P)" != "$(pwd -P)" ] && raw_target="$(cd "$main_wt/data/raw" 2>/dev/null && pwd -P)"; then
+    mkdir -p data && ln -s "$raw_target" data/raw; note "linked data/raw to the main worktree's target"
+  fi
   for d in src tests notebooks workflow scripts data/raw data/processed data/generated results/figures results/tables logs docs/notes .claude/skills .claude/rules .claude/hooks; do
     if [ -d "$d" ]; then skip "dir $d"; else mkdir -p "$d"; note "created $d/"; fi
   done
@@ -56,15 +63,20 @@ if [ "$MODE" = "deploy" ]; then
   if [ -e ".claude/rules/lab" ] || [ -L ".claude/rules/lab" ]; then skip "rules dir"
   else link_or_copy "../../$CONV_NAME/rules" ".claude/rules/lab"; note "wired rules"; fi
 
-  # 4) Settings: copy template if absent; else additive JSON merge (never removes user entries)
-  if [ ! -e ".claude/settings.json" ]; then
-    cp "$CONV_DIR/templates/settings.json" ".claude/settings.json"; note "created .claude/settings.json"
-  else
-    merge_result=$(python3 - "$CONV_DIR/templates/settings.json" ".claude/settings.json" <<'PYEOF'
-import json, sys
-tpl_path, cur_path = sys.argv[1], sys.argv[2]
-tpl, cur = json.load(open(tpl_path)), json.load(open(cur_path))
-changed = False
+  # 4) Settings: created from the template, or merged into an existing file
+  # (never removes user entries). The merge only adds permissions. Lab hooks are matched by SCRIPT NAME, not by whole-entry
+  # equality, and their command is set to the template's: a changed template
+  # then replaces the old registration instead of landing beside it. (An old
+  # unguarded command makes python3 exit 2 - a blocking deny on every matched
+  # tool call - whenever the submodule is empty or the shell has left the
+  # project root.) Hooks that are not the lab's are never touched.
+  merge_result=$(python3 - "$CONV_DIR/templates/settings.json" ".claude/settings.json" "$CONV_NAME" <<'PYEOF'
+import json, os, sys
+tpl_path, cur_path, conv_name = sys.argv[1:4]
+tpl = json.loads(open(tpl_path).read().replace("lab-conventions", conv_name))
+if not os.path.exists(cur_path):
+    json.dump(tpl, open(cur_path, "w"), indent=2); print("created"); raise SystemExit
+cur, changed = json.load(open(cur_path)), False
 perms = cur.setdefault("permissions", {})
 for key in ("allow", "deny"):
     have = perms.setdefault(key, [])
@@ -72,39 +84,27 @@ for key in ("allow", "deny"):
         if entry not in have:
             have.append(entry); changed = True
 hooks = cur.setdefault("hooks", {})
-# Migrate cwd-fragile registrations of the lab hook IN PLACE: a relative
-# script path write-locks every matched tool call whenever the session's
-# shell leaves the project root (python3 exits 2 before the script's
-# fail-open guard can run, and exit 2 is a blocking deny). Rewriting —
-# rather than appending the anchored entry beside the broken, still-blocking
-# one — is what lets a re-deploy heal a pre-v3.0.1 project.
-anchored = {}
+registered = [h for matchers in hooks.values() for m in matchers for h in m.get("hooks", [])]
 for event, matchers in tpl.get("hooks", {}).items():
     for m in matchers:
-        for h in m.get("hooks", []):
-            if "block_protected_writes" in h.get("command", ""):
-                anchored[event] = h["command"]
-for event, matchers in hooks.items():
-    for m in matchers:
-        for h in m.get("hooks", []):
-            cmd = h.get("command", "")
-            if ("block_protected_writes" in cmd
-                    and "$CLAUDE_PROJECT_DIR" not in cmd
-                    and anchored.get(event)):
-                h["command"] = anchored[event]; changed = True
-for event, matchers in tpl.get("hooks", {}).items():
-    have = hooks.setdefault(event, [])
-    for m in matchers:
-        if m not in have:
-            have.append(m); changed = True
+        cmd = m["hooks"][0].get("command", "")
+        script = next((s for s in ("block_protected_writes.py", "branch_status.py") if s in cmd), None)
+        mine = [h for h in registered if script and script in h.get("command", "")]
+        for h in mine:
+            if h["command"] != cmd:
+                h["command"] = cmd; changed = True
+        if not mine and m not in hooks.setdefault(event, []):
+            hooks[event].append(m); changed = True
 if changed:
-    json.dump(cur, open(cur_path, "w"), indent=2); print("merged")
-else:
-    print("unchanged")
+    json.dump(cur, open(cur_path, "w"), indent=2)
+print("merged" if changed else "unchanged")
 PYEOF
-)
-    if [ "$merge_result" = "merged" ]; then note "settings merged (additive)"; else skip "settings (up to date)"; fi
-  fi
+  )
+  case "$merge_result" in
+    created) note "created .claude/settings.json" ;;
+    merged)  note "settings merged (permissions added, lab hooks updated)" ;;
+    *)       skip "settings (up to date)" ;;
+  esac
 fi
 
 # 5) Doctor — always runs
@@ -168,25 +168,33 @@ if [ -n "$reg_cmd" ]; then
   fi
 fi
 
-# Branch scope (scoping-branches skill): the status line must reach every session,
-# and over-budget branches are surfaced here too. Visibility only — never a FAIL.
+# Both registered lab hooks must survive an EMPTY conventions directory (a clone
+# without --recurse-submodules, a new git worktree): an unguarded command exits 2
+# there, which blocks every matched tool call, including the one that would fix it.
+empty_dir="$(mktemp -d)"
+for script in block_protected_writes branch_status; do
+  cmd=$(registered_cmd "$script")
+  if [ -n "$cmd" ] && ! (echo '{}' | CLAUDE_PROJECT_DIR="$empty_dir" bash -c "$cmd") >/dev/null 2>&1; then
+    WARN+=("the registered $script hook fails when $CONV_NAME/ is empty, which can block every tool call in a fresh clone or worktree - re-run ./$CONV_NAME/deploy.sh (it updates the registration)")
+  fi
+done
+rmdir "$empty_dir" 2>/dev/null || true
+
+# Branch scope (scoping-branches skill). Visibility only: never a FAIL.
 status_cmd=$(registered_cmd branch_status)
 if [ -z "$status_cmd" ]; then
-  FAIL+=("session-start branch status hook not wired — re-run ./$CONV_NAME/deploy.sh (the settings merge adds it)")
+  WARN+=("session-start branch status hook not wired - re-run ./$CONV_NAME/deploy.sh (the settings merge adds it)")
 elif (cd "$CONV_DIR" && CLAUDE_PROJECT_DIR="$PROJ_DIR" bash -c "$status_cmd") >/dev/null 2>&1; then
   PASS+=("branch status hook wired and runs from a subdirectory")
 else
-  FAIL+=("registered branch status hook fails when cwd is not the project root — anchor it: python3 \"\$CLAUDE_PROJECT_DIR/$CONV_NAME/templates/hooks/branch_status.py\"")
+  WARN+=("the registered branch status hook fails when run from a subdirectory - re-run ./$CONV_NAME/deploy.sh")
 fi
 over=$( { python3 "$CONV_DIR/templates/hooks/branch_status.py" --check 2>/dev/null || true; } | tr '\n' ' ')
 if [ -n "$over" ]; then
-  WARN+=("branches over the scope budget: ${over}— run 'just branch-status'; the scoping-branches skill has the options and the rescue recipe")
+  WARN+=("branches over the scope budget: ${over}- see: python3 $CONV_NAME/templates/hooks/branch_status.py --all; the scoping-branches skill has the options and the rescue recipe")
 fi
 
 check "justfile present"            "[ -f justfile ]"
-if [ -f justfile ] && ! grep -q '^branch-status:' justfile; then
-  WARN+=("justfile lacks the branch recipes (branch-status, branch, worktree) — existing justfiles are never overwritten; copy them from $CONV_NAME/reference/commands.md")
-fi
 if git -C "$CONV_DIR" describe --tags --exact-match >/dev/null 2>&1; then
   PASS+=("submodule pinned to a tag")
 else
