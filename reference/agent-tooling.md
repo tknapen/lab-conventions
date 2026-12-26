@@ -26,6 +26,11 @@ project more disciplined; it says nothing about inference, which is CORE's job.
 Verify with `/help` (look for `/superpowers:` commands). Its skills fire on their
 own triggers alongside ours; the lab's fork protocol still applies inside any
 superpowers workflow (a brainstorm that reaches an analytic fork stops and asks).
+Its worktree and branch-finishing skills are subordinate to the lab's
+`scoping-branches` skill: charter first, budgets apply, sync by merge (rebase is
+denied here), and the user merges unless the project `CLAUDE.md` says otherwise.
+A worktree it creates needs `git submodule update --init && ./lab-conventions/deploy.sh`
+once before the conventions load there.
 
 ## /dataviz — chart form, colour, dashboard layout
 

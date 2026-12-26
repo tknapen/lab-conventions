@@ -27,7 +27,12 @@ front — skills fire when relevant, `.claude/rules/` load per path, and
 
 ## Common tasks
 
-`just sync` (env from lockfiles) · `just check` (all gates) · `just pipeline` (Snakemake DAG) · `just log <analysis>` (decision-log entry)
+`just sync` (env from lockfiles) · `just check` (all gates) · `just pipeline` (Snakemake DAG) · `just log <analysis>` (decision-log entry) · `just branch <name> "<scope>"` (task branch + charter)
+
+## Branches
+
+<!-- Scope budgets are the lab defaults unless a committed `.lab-branch-budget` changes them (scoping-branches skill). -->
+- Merge authority: the user merges. <!-- or: "Claude may merge code-lane pull requests that pass `just check`, stay inside their charter, and state no claims." -->
 
 ## Project-specific overrides
 

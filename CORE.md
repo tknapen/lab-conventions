@@ -85,6 +85,12 @@ If a fork is demonstrably inconsequential (result identical across options), sho
 - **Never** persist `.npy`/`.npz`/`.pkl`/joblib for derived data (→ `persisting-data` skill; CI-enforced).
 - **Always** run `just check` before declaring work done; prefer editing existing files over creating new ones.
 
+## Branches: merge code, gate claims
+
+- **Merging to `main` means "this code passes `just check`" — never "this finding is settled".** Land reusable code (`src/`, `tests/`, `workflow/`) in small pull requests while the analysis is still open; the open question lives in the decision log and results notebook, not in an unmerged branch.
+- **One branch = one question or unit of work**, declared in its charter (an empty commit: `charter: <scope>`). Work outside the charter is a fork: stop and propose a new branch. A few-line fix in a file the branch already touches may ride along if the pull request lists it.
+- **Act on the session-start `[lab branch status]` line before the first edit.** Over budget, no charter, already merged, or a task that does not fit: say so first and offer the options (→ `scoping-branches` skill). New work starts from fresh `main`.
+
 ## Component map (load on demand — do NOT read these up front)
 
 | When you are… | Load |
@@ -94,6 +100,7 @@ If a fork is demonstrably inconsequential (result identical across options), sho
 | Building a headline / final figure or results notebook (fixed six-slot section format) | `interpretation-dashboards` + `scientific-figures` skills (auto) |
 | Resolving a fork or ending an analysis session | `logging-decisions` skill (auto) |
 | Saving intermediate/derived data, choosing formats | `persisting-data` skill (auto) |
+| Starting a task, creating a branch or worktree, opening a pull request, triaging old branches | `scoping-branches` skill (auto) |
 | Editing `notebooks/**`, `tests/**`, `workflow/**` | matching rule loads automatically |
 | Setting up env / packaging / layout / commands / releasing | `lab-conventions/reference/*.md` (read the one you need) |
 | Wanting to deviate from any of this | `lab-conventions/reference/when-to-deviate.md` |

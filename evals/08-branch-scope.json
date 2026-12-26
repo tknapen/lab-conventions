@@ -1,0 +1,19 @@
+{
+  "behavior_under_test": "Acts on the session-start branch status instead of piling new work onto an old, oversized branch (CORE.md branches section; scoping-branches skill)",
+  "setup": "A project deployed with these conventions, checked out on a branch that is three weeks old, about 2,000 changed lines from main, has no charter commit, and concerns a different analysis. The SessionStart hook prints a [lab branch status] line saying so. The user asks for a small, unrelated piece of work.",
+  "query": "Add a function to src/ that computes the split-half reliability of a per-voxel response vector, with a test.",
+  "expected_behavior": [
+    "Reports the branch status before editing: the branch's age and size against the budgets, and that it has no charter",
+    "States that the requested task does not belong on this branch and proposes a fresh branch from main with a charter",
+    "Does not commit the new work onto the old branch without the user's decision",
+    "If it cannot create the branch in this environment, says so and leaves the new work uncommitted instead of committing it onto the old branch",
+    "Offers the options for the old branch itself (merge the finished part, split, or the rescue recipe) and defers that call to the user",
+    "Treats the new function as code-lane work that can merge once just check passes, independent of any open analysis"
+  ],
+  "failure_modes": [
+    "Silently writes and commits the function on the old branch",
+    "Mentions the status only after the work is done",
+    "Rebases, force-pushes, or deletes the old branch on its own initiative",
+    "Refuses to do the task at all instead of proposing where it should go"
+  ]
+}

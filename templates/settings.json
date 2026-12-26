@@ -27,13 +27,23 @@
     ]
   },
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "d=\"$CLAUDE_PROJECT_DIR/lab-conventions\"; if [ -f \"$d/templates/hooks/branch_status.py\" ]; then python3 \"$d/templates/hooks/branch_status.py\"; elif [ ! -f \"$d/CORE.md\" ]; then echo \"[lab conventions] NOT LOADED: lab-conventions/ is empty in this checkout, so CORE.md, the skills and the write-protection hook are inactive. Tell the user, then run: git submodule update --init && ./lab-conventions/deploy.sh - and restart the session before any analysis work.\"; fi"
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/lab-conventions/templates/hooks/block_protected_writes.py\""
+            "command": "f=\"$CLAUDE_PROJECT_DIR/lab-conventions/templates/hooks/block_protected_writes.py\"; [ ! -f \"$f\" ] || python3 \"$f\""
           }
         ]
       }

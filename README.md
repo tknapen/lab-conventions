@@ -18,7 +18,7 @@ git submodule add git@github.com:<org>/lab-conventions.git lab-conventions
 
 1. scaffolds the canonical project tree (only missing pieces);
 2. copies starter files (`CLAUDE.md`, `justfile`, `pyproject.toml`, `.gitignore`, pre-commit, `notebooks/TEMPLATE_results.py`) for missing files only;
-3. wires the agent harness: symlinks skills into `.claude/skills/`, rules into `.claude/rules/lab`, and creates or **additively merges** `.claude/settings.json` (deny rules + the protected-writes hook);
+3. wires the agent harness: symlinks skills into `.claude/skills/`, rules into `.claude/rules/lab`, and creates or **merges** `.claude/settings.json` (adds the deny rules, registers or updates the protected-writes and session-start hooks, never removes your own entries);
 4. runs the **doctor** (`--check` runs it alone) and prints a pass/fail table.
 
 Flags: `--check` (verify only) · `--copy` (no symlinks, e.g. Windows without dev mode).
@@ -40,7 +40,7 @@ precedence rule — lab conventions win on science conduct — are in
 
 ```bash
 cd myproject/lab-conventions && git fetch && git checkout <new-tag>
-cd .. && ./lab-conventions/deploy.sh    # re-wires anything new; settings merge is additive
+cd .. && ./lab-conventions/deploy.sh    # re-wires anything new; your own settings entries are kept
 git add lab-conventions && git commit -m "Pin lab-conventions to <new-tag>"
 ```
 
@@ -75,7 +75,8 @@ behavior.
 ## Contributing
 
 By PR: touch the affected component (core / one skill / one rule / reference),
-run the affected `evals/` scenarios before and after, update the
+run the affected `evals/` scenarios before and after (and `bash tests/test_harness.sh`
+when `deploy.sh`, a hook script, or `templates/settings.json` changes), update the
 `LAB_CONVENTIONS.md` map if a component moves, and bump the version tag
 (breaking = major). If you keep overriding a convention in project CLAUDE.md
 files, the convention is wrong — fix it here.
