@@ -20,4 +20,5 @@ are never removed).
 
 Manual fallback (what deploy.sh automates): create the tree from
 `reference/project-layout.md`, copy the files above, symlink each
-`skills/<name>` into `.claude/skills/` and `rules/` → `.claude/rules/lab`.
+`skills/<name>` into `.claude/skills/`, `rules/` → `.claude/rules/lab`, and
+`agents/branch-auditor.md` into `.claude/agents/`.

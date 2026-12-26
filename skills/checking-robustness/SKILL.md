@@ -45,5 +45,6 @@ Freeze the pipeline before seeing the answer: develop and debug against syntheti
 - [ ] Load-bearing assumptions each carry a sensitivity statement.
 - [ ] Pipeline frozen before unblinding, where feasible.
 - [ ] Results → dashboard (`interpretation-dashboards`); decisions → log (`logging-decisions`).
+- [ ] Result leaving the session (lab meeting, manuscript, collaborator)? Independent claim audit and a result tag first (`scoping-branches`).
 
 Multiverse grids run as a Snakemake fan-out: `just multiverse <analysis>` (see `lab-conventions/reference/commands.md`). Prior art: `lab-conventions/REFERENCES.md`.

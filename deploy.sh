@@ -23,6 +23,7 @@ CONV_NAME="$(basename "$CONV_DIR")"
 cd "$PROJ_DIR"
 
 SKILLS=(checking-robustness reporting-results interpretation-dashboards logging-decisions persisting-data scientific-figures scoping-branches bootstrapping-project)
+AGENTS=(branch-auditor)
 PASS=(); FAIL=(); SKIPPED=(); DONE=()
 
 note()  { DONE+=("$1"); }
@@ -41,7 +42,7 @@ if [ "$MODE" = "deploy" ]; then
      && [ "$(cd "$main_wt" && pwd -P)" != "$(pwd -P)" ] && raw_target="$(cd "$main_wt/data/raw" 2>/dev/null && pwd -P)"; then
     mkdir -p data && ln -s "$raw_target" data/raw; note "linked data/raw to the main worktree's target"
   fi
-  for d in src tests notebooks workflow scripts data/raw data/processed data/generated results/figures results/tables logs docs/notes .claude/skills .claude/rules .claude/hooks; do
+  for d in src tests notebooks workflow scripts data/raw data/processed data/generated results/figures results/tables logs docs/notes .claude/skills .claude/rules .claude/hooks .claude/agents; do
     if [ -d "$d" ]; then skip "dir $d"; else mkdir -p "$d"; note "created $d/"; fi
   done
 
@@ -62,6 +63,11 @@ if [ "$MODE" = "deploy" ]; then
   done
   if [ -e ".claude/rules/lab" ] || [ -L ".claude/rules/lab" ]; then skip "rules dir"
   else link_or_copy "../../$CONV_NAME/rules" ".claude/rules/lab"; note "wired rules"; fi
+  for a in "${AGENTS[@]}"; do
+    dst=".claude/agents/$a.md"
+    if [ -e "$dst" ] || [ -L "$dst" ]; then skip "agent $a"
+    else link_or_copy "../../$CONV_NAME/agents/$a.md" "$dst"; note "wired agent $a"; fi
+  done
 
   # 4) Settings: created from the template, or merged into an existing file
   # (never removes user entries). The merge only adds permissions. Lab hooks are matched by SCRIPT NAME, not by whole-entry
@@ -136,6 +142,9 @@ for s in "${SKILLS[@]}"; do
   check "skill $s resolves"         "[ -f '.claude/skills/$s/SKILL.md' ]"
 done
 check "rules resolve"               "[ -f .claude/rules/lab/notebooks.md ]"
+for a in "${AGENTS[@]}"; do
+  check "agent $a resolves"         "[ -f '.claude/agents/$a.md' ]"
+done
 check "settings deny data/raw"      "grep -q 'data/raw' .claude/settings.json"
 check "settings hook wired"         "grep -q 'block_protected_writes' .claude/settings.json"
 check "hook script runs"            "echo '{}' | python3 '$CONV_DIR/templates/hooks/block_protected_writes.py'"

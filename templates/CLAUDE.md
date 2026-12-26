@@ -32,7 +32,7 @@ front — skills fire when relevant, `.claude/rules/` load per path, and
 ## Branches
 
 <!-- Scope budgets are the lab defaults unless a committed `.lab-branch-budget` changes them (scoping-branches skill). -->
-- Merge authority: the user merges. <!-- or: "Claude may merge code-lane pull requests that pass `just check`, stay inside their charter, and state no claims." -->
+- Merge authority: the user merges. <!-- or: "Claude may merge code-lane pull requests whose branch report shows a green `just check`, nothing outside the charter, and no claim." -->
 
 ## Project-specific overrides
 
