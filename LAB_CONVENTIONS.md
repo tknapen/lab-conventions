@@ -31,7 +31,7 @@ rationale and prior art: `REFERENCES.md`.
 | `pipelines.md` | | `workflow/**` — Snakemake, containers, DataLad |
 | **Reference** | `reference/` | read the one you need |
 | | | `environments` `packaging` `code-quality` `project-layout` `commands` `when-to-deviate` `release` `agent-tooling` (superpowers, /dataviz) |
-| **Enforcement** | `templates/settings.json` + `templates/hooks/` | deterministic: deny + PreToolUse hook (blocks); SessionStart branch-status hook (visibility only) |
+| **Enforcement** | `templates/settings.json` + `templates/hooks/` | deterministic: deny + PreToolUse hook (blocks); SessionStart branch-status hook (visibility only). Both hooks stand down when the submodule is empty, and the session then says `NOT LOADED` |
 | **Evals** | `evals/` | run when conventions change |
 | **Deploy** | `deploy.sh` | one command, idempotent, `--check` doctor |
 
@@ -57,7 +57,8 @@ to v2 tags keep the numbered files; new deployments get this layout via
 `deploy.sh`. Never track `main` from a project. v3.1 adds the results-notebook
 format (six-slot sections, two-speed read, `templates/results_notebook.py`) and
 `reference/agent-tooling.md` — additive; re-run `deploy.sh` after pinning. v3.2
-adds branch scope (the `scoping-branches` skill, the session-start branch status,
-`just branch` / `worktree` / `branch-status`) — additive; re-run `deploy.sh`, which
-wires the new skill and hook. Existing project justfiles are never overwritten:
-copy the three recipes from `reference/commands.md`.
+adds branch scope (the `scoping-branches` skill and the session-start branch
+status) and makes both hooks survive an empty submodule — additive; re-run
+`deploy.sh`, which wires the skill and updates the hook registrations. The
+`just branch` / `branch-status` recipes in `reference/commands.md` are optional
+conveniences for existing justfiles; the skill works with plain `git`.

@@ -93,6 +93,7 @@ log analysis:
       echo "## $(date -u +%Y-%m-%d) · commit $(git rev-parse --short HEAD) · exploratory"
       echo ""
       echo "**Question.** "
+      echo "**Expectation.** (gate tier: 1–3 sentences — what the run is for, what would change the reading; written before the run)"
       echo "**Decision.** "
       echo "**Alternatives considered.** "
       echo "**Why.** "
@@ -111,36 +112,20 @@ multiverse analysis cores="8":
 
 # --- branches (see the scoping-branches skill) ---------------------------
 
-# Show every local branch against the scope budgets (age, changed lines, commits behind)
+# Show every local branch against the scope budgets (age, changed lines)
 branch-status:
     @python3 lab-conventions/templates/hooks/branch_status.py --all
 
-# Start a task branch from fresh main with its charter: just branch analysis/foo "scope" "out of scope" "done when"
-branch $name $scope $out="(not stated)" $donewhen="(not stated)":
+# Start a task branch from the fresh trunk with its charter: just branch <name> "<scope>" ["<out of scope>" "<done when>"]
+branch $name $scope $out="" $donewhen="":
     #!/usr/bin/env bash
     set -euo pipefail
     git fetch --quiet origin 2>/dev/null || echo "could not fetch origin: branching from the trunk as last fetched"
     trunk="$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null || echo origin/main)"
     git rev-parse --verify --quiet "$trunk^{commit}" >/dev/null || trunk=main
     git switch --no-track -c "$name" "$trunk"
-    git commit --quiet --allow-empty -m "charter: $scope" -m "Out: $out" -m "Done when: $donewhen"
+    git commit --quiet --allow-empty -m "charter: $scope" ${out:+-m "Out: $out"} ${donewhen:+-m "Done when: $donewhen"}
     git log -1 --format='%D%n%B'
-
-# The same in its own worktree beside the project: one worktree per parallel task
-worktree $name $scope $out="(not stated)" $donewhen="(not stated)":
-    #!/usr/bin/env bash
-    set -euo pipefail
-    git fetch --quiet origin 2>/dev/null || echo "could not fetch origin: branching from the trunk as last fetched"
-    trunk="$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null || echo origin/main)"
-    git rev-parse --verify --quiet "$trunk^{commit}" >/dev/null || trunk=main
-    here="$PWD"; dir="../$(basename "$PWD")-${name//\//-}"
-    git worktree add --no-track -b "$name" "$dir" "$trunk"
-    cd "$dir"
-    git submodule update --init --quiet
-    if [ -L "$here/data/raw" ] && [ ! -e data/raw ]; then mkdir -p data && ln -s "$(cd "$here/data/raw" && pwd -P)" data/raw; fi
-    ./lab-conventions/deploy.sh >/dev/null || echo "The doctor found problems: run ./lab-conventions/deploy.sh --check in $dir"
-    git commit --quiet --allow-empty -m "charter: $scope" -m "Out: $out" -m "Done when: $donewhen"
-    echo "Worktree ready at $dir (branch $name). Next: cd $dir && just sync"
 
 # --- docs ----------------------------------------------------------------
 

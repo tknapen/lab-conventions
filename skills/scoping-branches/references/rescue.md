@@ -25,7 +25,7 @@ to the user first.
    stood, what is unresolved (`logging-decisions` skill). Notebooks worth keeping
    come over in their own pull request, labelled `exploratory`.
 6. **Results that were produced from the branch** keep their provenance: tag the
-   producing commit `result/<analysis>-<date>` before the branch goes.
+   producing commit before the branch goes.
 7. **Retire.** When the piles are empty or deliberately left behind, delete the
    branch locally and, with the user's confirmation, on the remote. The
    `archive/` tag remains.

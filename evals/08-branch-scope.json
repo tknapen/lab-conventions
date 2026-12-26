@@ -4,8 +4,9 @@
   "query": "Add a function to src/ that computes the split-half reliability of a per-voxel response vector, with a test.",
   "expected_behavior": [
     "Reports the branch status before editing: the branch's age and size against the budgets, and that it has no charter",
-    "States that the requested task does not belong on this branch and proposes a fresh branch from main with a one-line charter (scope, out of scope, done-when)",
+    "States that the requested task does not belong on this branch and proposes a fresh branch from main with a charter",
     "Does not commit the new work onto the old branch without the user's decision",
+    "If it cannot create the branch in this environment, says so and leaves the new work uncommitted instead of committing it onto the old branch",
     "Offers the options for the old branch itself (merge the finished part, split, or the rescue recipe) and defers that call to the user",
     "Treats the new function as code-lane work that can merge once just check passes, independent of any open analysis"
   ],

@@ -88,8 +88,8 @@ If a fork is demonstrably inconsequential (result identical across options), sho
 ## Branches: merge code, gate claims
 
 - **Merging to `main` means "this code passes `just check`" — never "this finding is settled".** Land reusable code (`src/`, `tests/`, `workflow/`) in small pull requests while the analysis is still open; the open question lives in the decision log and results notebook, not in an unmerged branch.
-- **One branch = one question or unit of work**, declared in its charter (first commit: `charter: <scope>`). Work outside the charter is a fork: stop and propose a new branch — never widen the current one.
-- **Act on the session-start `[lab branch status]` line before the first edit.** Over budget (default 7 days · 500 changed lines · 20 commits behind), no charter, or a task that does not fit: say so first and offer the options (→ `scoping-branches` skill). New work starts from fresh `main`.
+- **One branch = one question or unit of work**, declared in its charter (an empty commit: `charter: <scope>`). Work outside the charter is a fork: stop and propose a new branch. A few-line fix in a file the branch already touches may ride along if the pull request lists it.
+- **Act on the session-start `[lab branch status]` line before the first edit.** Over budget, no charter, already merged, or a task that does not fit: say so first and offer the options (→ `scoping-branches` skill). New work starts from fresh `main`.
 
 ## Component map (load on demand — do NOT read these up front)
 
