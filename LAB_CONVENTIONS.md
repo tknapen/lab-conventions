@@ -23,6 +23,7 @@ rationale and prior art: `REFERENCES.md`.
 | `logging-decisions` | | analytic decisions → append-only log |
 | `persisting-data` | | saving derived data: formats, save-vs-recompute |
 | `scientific-figures` | | publication-quality panel craft |
+| `scoping-branches` | | tasks, branches, worktrees, pull requests: merge code / gate claims, charters, budgets, rescue |
 | `bootstrapping-project` | | `/bootstrapping-project` — deploy the harness |
 | **Rules** | `rules/` → project `.claude/rules/lab/` | when matching paths are touched |
 | `notebooks.md` | | `notebooks/**` — marimo, thin cells, look-first |
@@ -30,7 +31,7 @@ rationale and prior art: `REFERENCES.md`.
 | `pipelines.md` | | `workflow/**` — Snakemake, containers, DataLad |
 | **Reference** | `reference/` | read the one you need |
 | | | `environments` `packaging` `code-quality` `project-layout` `commands` `when-to-deviate` `release` `agent-tooling` (superpowers, /dataviz) |
-| **Enforcement** | `templates/settings.json` + `templates/hooks/` | deterministic: deny + PreToolUse hook |
+| **Enforcement** | `templates/settings.json` + `templates/hooks/` | deterministic: deny + PreToolUse hook (blocks); SessionStart branch-status hook (visibility only) |
 | **Evals** | `evals/` | run when conventions change |
 | **Deploy** | `deploy.sh` | one command, idempotent, `--check` doctor |
 
@@ -55,4 +56,8 @@ Tagged spec, as before. This re-architecture is a **major** bump: projects pinne
 to v2 tags keep the numbered files; new deployments get this layout via
 `deploy.sh`. Never track `main` from a project. v3.1 adds the results-notebook
 format (six-slot sections, two-speed read, `templates/results_notebook.py`) and
-`reference/agent-tooling.md` — additive; re-run `deploy.sh` after pinning.
+`reference/agent-tooling.md` — additive; re-run `deploy.sh` after pinning. v3.2
+adds branch scope (the `scoping-branches` skill, the session-start branch status,
+`just branch` / `worktree` / `branch-status`) — additive; re-run `deploy.sh`, which
+wires the new skill and hook. Existing project justfiles are never overwritten:
+copy the three recipes from `reference/commands.md`.

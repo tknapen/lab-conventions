@@ -15,6 +15,7 @@ entries are never removed).
 | `results_notebook.py` | `./notebooks/TEMPLATE_results.py` | `skills/interpretation-dashboards/` (six-slot results format; copy, don't edit) |
 | `settings.json` | `./.claude/settings.json` | deny rules + PreToolUse hook wiring |
 | `hooks/block_protected_writes.py` | referenced in place (vendored path) | deterministic deny: `data/raw/**`, lockfiles |
+| `hooks/branch_status.py` | referenced in place; SessionStart hook and `just branch-status` | `skills/scoping-branches/` (reports, never blocks; budgets in `.lab-branch-budget`) |
 
 Manual fallback (what deploy.sh automates): create the tree from
 `reference/project-layout.md`, copy the files above, symlink each

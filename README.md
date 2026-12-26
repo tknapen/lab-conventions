@@ -18,7 +18,7 @@ git submodule add git@github.com:<org>/lab-conventions.git lab-conventions
 
 1. scaffolds the canonical project tree (only missing pieces);
 2. copies starter files (`CLAUDE.md`, `justfile`, `pyproject.toml`, `.gitignore`, pre-commit, `notebooks/TEMPLATE_results.py`) for missing files only;
-3. wires the agent harness: symlinks skills into `.claude/skills/`, rules into `.claude/rules/lab`, and creates or **additively merges** `.claude/settings.json` (deny rules + the protected-writes hook);
+3. wires the agent harness: symlinks skills into `.claude/skills/`, rules into `.claude/rules/lab`, and creates or **additively merges** `.claude/settings.json` (deny rules + the protected-writes hook + the session-start branch-status hook);
 4. runs the **doctor** (`--check` runs it alone) and prints a pass/fail table.
 
 Flags: `--check` (verify only) · `--copy` (no symlinks, e.g. Windows without dev mode).

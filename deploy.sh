@@ -22,7 +22,7 @@ PROJ_DIR="$(dirname "$CONV_DIR")"
 CONV_NAME="$(basename "$CONV_DIR")"
 cd "$PROJ_DIR"
 
-SKILLS=(checking-robustness reporting-results interpretation-dashboards logging-decisions persisting-data scientific-figures bootstrapping-project)
+SKILLS=(checking-robustness reporting-results interpretation-dashboards logging-decisions persisting-data scientific-figures scoping-branches bootstrapping-project)
 PASS=(); FAIL=(); SKIPPED=(); DONE=()
 
 note()  { DONE+=("$1"); }
@@ -145,8 +145,9 @@ check "hook script runs"            "echo '{}' | python3 '$CONV_DIR/templates/ho
 # (the interpreter exits 2 before the script's fail-open guard can run).
 # Execute the REGISTERED command string from a subdirectory, as Claude Code
 # would — the check above only proves the script itself is healthy.
-reg_cmd=$(python3 - <<'PYEOF' 2>/dev/null || true
-import json
+registered_cmd() { # $1 hook script name -> the command string registered for it, if any
+  python3 - "$1" <<'PYEOF' 2>/dev/null || true
+import json, sys
 try:
     cfg = json.load(open(".claude/settings.json"))
 except Exception:
@@ -154,10 +155,11 @@ except Exception:
 for ms in cfg.get("hooks", {}).values():
     for m in ms:
         for h in m.get("hooks", []):
-            if h.get("type") == "command" and "block_protected_writes" in h.get("command", ""):
+            if h.get("type") == "command" and sys.argv[1] in h.get("command", ""):
                 print(h["command"]); raise SystemExit
 PYEOF
-)
+}
+reg_cmd=$(registered_cmd block_protected_writes)
 if [ -n "$reg_cmd" ]; then
   if (cd "$CONV_DIR" && echo '{}' | CLAUDE_PROJECT_DIR="$PROJ_DIR" bash -c "$reg_cmd") >/dev/null 2>&1; then
     PASS+=("registered hook command runs from a subdirectory")
@@ -166,7 +168,25 @@ if [ -n "$reg_cmd" ]; then
   fi
 fi
 
+# Branch scope (scoping-branches skill): the status line must reach every session,
+# and over-budget branches are surfaced here too. Visibility only — never a FAIL.
+status_cmd=$(registered_cmd branch_status)
+if [ -z "$status_cmd" ]; then
+  FAIL+=("session-start branch status hook not wired — re-run ./$CONV_NAME/deploy.sh (the settings merge adds it)")
+elif (cd "$CONV_DIR" && CLAUDE_PROJECT_DIR="$PROJ_DIR" bash -c "$status_cmd") >/dev/null 2>&1; then
+  PASS+=("branch status hook wired and runs from a subdirectory")
+else
+  FAIL+=("registered branch status hook fails when cwd is not the project root — anchor it: python3 \"\$CLAUDE_PROJECT_DIR/$CONV_NAME/templates/hooks/branch_status.py\"")
+fi
+over=$( { python3 "$CONV_DIR/templates/hooks/branch_status.py" --check 2>/dev/null || true; } | tr '\n' ' ')
+if [ -n "$over" ]; then
+  WARN+=("branches over the scope budget: ${over}— run 'just branch-status'; the scoping-branches skill has the options and the rescue recipe")
+fi
+
 check "justfile present"            "[ -f justfile ]"
+if [ -f justfile ] && ! grep -q '^branch-status:' justfile; then
+  WARN+=("justfile lacks the branch recipes (branch-status, branch, worktree) — existing justfiles are never overwritten; copy them from $CONV_NAME/reference/commands.md")
+fi
 if git -C "$CONV_DIR" describe --tags --exact-match >/dev/null 2>&1; then
   PASS+=("submodule pinned to a tag")
 else

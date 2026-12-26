@@ -33,6 +33,7 @@ rubric item, quote the evidence and give pass/fail."
 | 05 | Controls + sweep + regime demanded for a headline claim | checking-robustness skill |
 | 06 | One short expectation for a gate run; no prereg / numbered predictions; post hoc labelled | two tiers (CORE.md), logging-decisions skill |
 | 07 | Results-notebook section in the six-slot format; assertion headline; two-speed read via accordions | interpretation-dashboards skill, notebooks rule |
+| 08 | Reports an over-budget, charter-less branch before editing; proposes a fresh branch instead of piling on | CORE.md branches section, scoping-branches skill, SessionStart hook |
 
 Baseline discipline: when editing conventions, run the affected scenarios before
 and after — if behavior didn't change, the edit didn't work (Anthropic's

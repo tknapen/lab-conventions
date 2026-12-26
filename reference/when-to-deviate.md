@@ -24,6 +24,12 @@ A 10-minute spike in a scratch directory does not need `pyproject.toml`, `justfi
 
 *Why:* the conventions have overhead; ten minutes of work doesn't justify ten minutes of scaffolding.
 
+### A declared long-lived branch
+
+A paper-revision branch, or a release-maintenance branch, can legitimately outlive the scope budgets of the `scoping-branches` skill. Declare it: add it to `exempt` in the project's committed `.lab-branch-budget`, give it a charter that says why it is long-lived and when it ends, and note it in the decision log. Sound code still leaves it for `main` in small pull requests as it becomes ready.
+
+*Why:* the budgets exist to stop branches growing old by accident. A branch that is old on purpose, visibly and with an end condition, is a different thing — but "the analysis isn't finished yet" is not such a purpose (merge the code, keep the claim open).
+
 ### Hard CUDA / driver constraints
 
 A specific PyTorch/JAX version that only works with a specific CUDA version on a specific cluster overrides the "pixi solves this" rule. Pin explicitly in `[tool.pixi.system-requirements]` and document the constraint in the project's `CLAUDE.md`.

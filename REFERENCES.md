@@ -28,3 +28,13 @@ sources live here.
 | **Overview first, zoom and filter, details-on-demand** — the two-speed read | [Shneiderman 1996, *The Eyes Have It*](https://webspace.science.uu.nl/~telea001/uploads/VACourse/Shneiderman96.pdf) |
 | **Single-screen core**, ≤ ~7 visible elements, every number beside its yardstick | Few, *Information Dashboard Design* (2006); [review](https://uxmatters.com/mt/archives/2007/04/book-review-information-dashboard-design.php) |
 | **Structured provenance header + TLDR**, analyses peer-reviewed like code | [Airbnb Knowledge Repo](https://medium.com/airbnb-engineering/875d73eff091) |
+
+## Prior art behind branch scope (`scoping-branches` skill)
+
+| Idea | Source |
+|---|---|
+| **Trunk-based development** — small batches merged to the trunk often; long-lived branches track with worse delivery and reliability | [DORA capability page](https://dora.dev/capabilities/trunk-based-development/) |
+| **Small changes** — one self-contained change per review; split large ones before writing them | [Google engineering practices, *Small CLs*](https://google.github.io/eng-practices/review/developer/small-cls.html) |
+| **One task, one branch, one worktree per agent**; merge finished branches one at a time | [Real Python, *Git worktrees for AI agents*](https://realpython.com/git-worktree-ai-agents/) |
+
+The lab-specific addition is the decoupling these assume but science lacks by default: merging certifies the code, never the claim.

@@ -12,6 +12,7 @@ the full SKILL.md only when its trigger fires (progressive disclosure).
 | `logging-decisions` | an analytic decision or fork is resolved |
 | `persisting-data` | derived data is saved / formats chosen |
 | `scientific-figures` | publication-quality plotting (per-panel craft) |
+| `scoping-branches` | a task starts, a branch/worktree/pull request is made, or the branch status is over budget |
 | `bootstrapping-project` | `/bootstrapping-project` (manual) — deploys this harness |
 
 `scientific-figures` is adapted from Gilles de Hollander's skill
