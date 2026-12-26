@@ -48,3 +48,4 @@ Headline first → expectation stated *before* the result (as expected, not as e
 - [ ] Absolute and normalized views where one hides the other; caveats quantified, not deleted.
 - [ ] Nulls named; provenance stamped; regime-matched.
 - [ ] Framed as candidate reading(s); expectation-before-result; ends on the fork.
+- [ ] Leaving the session (lab meeting, manuscript, collaborator)? Claim audit and result tag first (`scoping-branches`).

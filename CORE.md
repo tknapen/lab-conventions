@@ -87,9 +87,9 @@ If a fork is demonstrably inconsequential (result identical across options), sho
 
 ## Branches: merge code, gate claims
 
-- **Merging to `main` means "this code passes `just check`" — never "this finding is settled".** Land reusable code (`src/`, `tests/`, `workflow/`) in small pull requests while the analysis is still open; the open question lives in the decision log and results notebook, not in an unmerged branch.
-- **One branch = one question or unit of work**, declared in its charter (an empty commit: `charter: <scope>`). Work outside the charter is a fork: stop and propose a new branch. A few-line fix in a file the branch already touches may ride along if the pull request lists it.
-- **Act on the session-start `[lab branch status]` line before the first edit.** Over budget, no charter, already merged, or a task that does not fit: say so first and offer the options (→ `scoping-branches` skill). New work starts from fresh `main`.
+- **Merging to `main` means "this code was audited and passes `just check`" — never "this finding is settled".** Land reusable code (`src/`, `tests/`, `workflow/`) in small pull requests while the analysis is still open. A claim is marked by a result tag, after its own audit and the user's call — not by a merge.
+- **One branch = one question or unit of work**, declared in its charter (an empty commit: `charter: <scope>`, naming the analysis's decision log). Work outside the charter is a fork: stop and propose a new branch; a few-line fix in a file the branch already touches may ride along if listed.
+- **Each branch event carries a duty** (→ `scoping-branches` skill). Session start: act on the `[lab branch status]` line before the first edit; new work starts from fresh `main`. Before asking for a merge: `just check`, the independent `branch-auditor`, and the branch report. Before a result leaves the session: the claim audit and a result tag.
 
 ## Component map (load on demand — do NOT read these up front)
 
@@ -100,7 +100,7 @@ If a fork is demonstrably inconsequential (result identical across options), sho
 | Building a headline / final figure or results notebook (fixed six-slot section format) | `interpretation-dashboards` + `scientific-figures` skills (auto) |
 | Resolving a fork or ending an analysis session | `logging-decisions` skill (auto) |
 | Saving intermediate/derived data, choosing formats | `persisting-data` skill (auto) |
-| Starting a task, creating a branch or worktree, opening a pull request, triaging old branches | `scoping-branches` skill (auto) |
+| Creating a branch or worktree, asking for a merge, tagging or sharing a result, triaging old branches | `scoping-branches` skill (auto) |
 | Editing `notebooks/**`, `tests/**`, `workflow/**` | matching rule loads automatically |
 | Setting up env / packaging / layout / commands / releasing | `lab-conventions/reference/*.md` (read the one you need) |
 | Wanting to deviate from any of this | `lab-conventions/reference/when-to-deviate.md` |

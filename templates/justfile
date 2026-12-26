@@ -107,15 +107,15 @@ multiverse analysis cores="8":
 branch-status:
     @python3 lab-conventions/templates/hooks/branch_status.py --all
 
-# Start a task branch from the fresh trunk with its charter: just branch <name> "<scope>" ["<out of scope>" "<done when>"]
-branch $name $scope $out="" $donewhen="":
+# Start a task branch from the fresh trunk with its charter: just branch <name> "<scope>" ["<out of scope>" "<done when>" "<decision log path>"]
+branch $name $scope $out="" $donewhen="" $log="":
     #!/usr/bin/env bash
     set -euo pipefail
     git fetch --quiet origin 2>/dev/null || echo "could not fetch origin: branching from the trunk as last fetched"
     trunk="$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null || echo origin/main)"
     git rev-parse --verify --quiet "$trunk^{commit}" >/dev/null || trunk=main
     git switch --no-track -c "$name" "$trunk"
-    git commit --quiet --allow-empty -m "charter: $scope" ${out:+-m "Out: $out"} ${donewhen:+-m "Done when: $donewhen"}
+    git commit --quiet --allow-empty -m "charter: $scope" ${out:+-m "Out: $out"} ${donewhen:+-m "Done when: $donewhen"} ${log:+-m "Log: $log"}
     git log -1 --format='%D%n%B'
 
 # --- docs ----------------------------------------------------------------

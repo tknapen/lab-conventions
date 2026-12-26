@@ -82,14 +82,20 @@ def measure(root, trunk, branch, budgets):
         return None  # no common history in this checkout (a shallow clone, an unrelated branch)
     span = trunk + "..." + branch
     behind, ahead = (int(n) for n in git(root, "rev-list", "--left-right", "--count", span).split())
-    row = {"branch": branch, "ahead": ahead, "behind": behind, "days": 0, "lines": 0, "charter": "",
+    row = {"branch": branch, "ahead": ahead, "behind": behind, "days": 0, "lines": 0, "charter": "", "log": "",
            "merged": False, "over": [], "exempt": any(fnmatch.fnmatch(branch, p) for p in budgets["exempt"])}
     if not ahead:
         return row
-    own = git(root, "log", "--format=%ct %s", trunk + ".." + branch).splitlines()  # newest first
-    row["days"] = int((time.time() - min(int(line.split()[0]) for line in own)) // 86400)
-    subjects = [line.partition(" ")[2] for line in own]
-    row["charter"] = next((s[8:].strip() for s in subjects if s.lower().startswith("charter:")), "")
+    own = [(line + "  ").split(" ", 2)  # padded: a commit with an empty subject still gives three fields
+           for line in git(root, "log", "--format=%ct %H %s", trunk + ".." + branch).splitlines()]
+    row["days"] = int((time.time() - min(int(stamp) for stamp, _, _ in own)) // 86400)
+    charter = next((entry for entry in own if entry[2].lower().startswith("charter:")), None)  # the most recent one
+    if charter:
+        row["charter"] = charter[2][8:].strip()
+        named = re.search(r"(?mi)^log:\s*(\S+)", git(root, "show", "-s", "--format=%b", charter[1]))
+        if named and named.group(1).lower() != "none":  # the log an analysis branch names; its entry is the plan
+            row["log"] = named.group(1)
+            row["log_entry"] = bool(git(root, "diff", "--name-only", span, "--", named.group(1)))
     stat = git(root, "diff", "--shortstat", span, "--", ".", *[":(exclude)" + p for p in budgets["exclude"]])
     row["lines"] = sum(int(n) for n in re.findall(r"(\d+) (?:insertion|deletion)", stat))
     row["merged"] = bool(git(root, "diff", "--name-only", span)) and already_merged(root, trunk, branch)
@@ -103,6 +109,7 @@ def describe(row, trunk, budgets):
     if not row["ahead"]:
         return "no commits of its own (new, or already merged); %d behind %s" % (row["behind"], trunk)
     charter = 'charter "%s"' % row["charter"] if row["charter"] else "no charter"
+    charter += " (log: %s)" % row["log"] if row["log"] else ""
     facts = "%s; %d days old; %d changed lines; %d ahead / %d behind %s" % (
         charter, row["days"], row["lines"], row["ahead"], row["behind"], trunk)
     limits = "%d days, %d lines" % (budgets["max_days"], budgets["max_lines"])
@@ -147,8 +154,12 @@ def hook_text(root):
                  "the finished part, split, or a fresh branch (old branches: its references/rescue.md).")
     elif not row["charter"]:
         text += " Add its charter before more work: %s." % CHARTER
+    elif row["log"] and not row["log_entry"]:
+        text += (" Its charter names the log %s, which has no committed entry from this branch yet: write the "
+                 "question and expectation there before the first run." % row["log"])
     else:
-        text += " Check that the requested task fits this charter."
+        text += (" Check that the requested task fits this charter. Before asking for a merge: just check, the "
+                 "branch-auditor, and the branch report (scoping-branches skill).")
     return " ".join([text] + ["(%s)" % problem for problem in budgets["problems"]])
 
 

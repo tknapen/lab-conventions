@@ -34,6 +34,7 @@ lines() { python3 -c 'import sys; print("\n".join("x = %d" % i for i in range(in
 must "fresh deploy passes its doctor" ./lab-conventions/deploy.sh
 before="$(cksum < .claude/settings.json)"; ./lab-conventions/deploy.sh >/dev/null 2>&1
 must "second deploy leaves settings.json unchanged" [ "$before" = "$(cksum < .claude/settings.json)" ]
+must "deploy wires the independent auditor" grep -q "^name: branch-auditor" .claude/agents/branch-auditor.md
 template_status="$(reg branch_status)"; template_protect="$(reg block_protected_writes)"
 cat > .claude/settings.json <<'EOF'
 {"permissions": {"allow": ["Bash(my-tool:*)"]},
@@ -71,6 +72,12 @@ has  "healed worktree reports its branch" "$(DIR="$T/p-wt" st)" "Branch t/wt"
 has  "on the trunk" "$(st)" "On main, the trunk"
 task a/ok "small thing" && lines 10 > a.py && commit work
 has  "healthy branch: charter and verdict" "$(st)" 'charter "small thing".*within budget.*fits this charter'
+git switch -q --no-track -c a/log origin/main && git commit -q --allow-empty -m "charter: logged thing" -m "Log: docs/notes/x.log.md" && lines 5 > l.py && commit work
+has  "a charter's log with no entry is flagged" "$(st)" 'log: docs/notes/x.log.md.*no committed entry'
+mkdir -p docs/notes && echo "## entry" > docs/notes/x.log.md && commit "log entry"
+out="$(st)"; has "with an entry, the next duty is named" "$out" "branch-auditor"; lacks "and the flag is gone" "$out" "no committed entry"
+git switch -q --no-track -c a/empty origin/main && lines 3 > e.py && git add -A && git commit -q --allow-empty-message -m "" && git commit -q --allow-empty -m "charter: empty first message" -m "Log: none"
+out="$(st)"; has "a commit with an empty message is handled" "$out" 'charter "empty first message"'; lacks "and 'Log: none' names no log" "$out" "log:"
 task a/nocharter && lines 10 > b.py && commit work
 out="$(st)"; has "no charter: asks for one" "$out" "no charter.*Add its charter"; lacks "no charter is not an alarm" "$out" "OVER BUDGET"
 task a/big "big thing" && lines 600 > big.py && commit work
@@ -113,6 +120,8 @@ cd "$T/p" && git switch -q main
 if ${JUST:-just} --version >/dev/null 2>&1; then
   ${JUST:-just} branch t/recipe "recipe scope" >/dev/null 2>&1
   has "just branch writes a one-line charter" "$(git log -1 --format=%B)" "^charter: recipe scope$"; lacks "with no empty Out line" "$(git log -1 --format=%B)" "Out:"
+  git switch -q main && ${JUST:-just} branch t/recipe2 "s" "" "" "docs/notes/y.log.md" >/dev/null 2>&1
+  has "just branch records the decision log" "$(git log -1 --format=%B)" "^Log: docs/notes/y.log.md$"
 else echo "skip  just not installed (set JUST=... to test the recipe)"; fi
 
 echo; if [ "$fails" -eq 0 ]; then echo "all harness checks passed"; else echo "$fails harness check(s) FAILED"; exit 1; fi
