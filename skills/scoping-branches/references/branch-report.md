@@ -11,11 +11,12 @@ for, what was delivered and what was checked, without opening the diff.
 2. Call the `branch-auditor` subagent with the branch name and nothing else: no
    summary of what you did, no "it should pass". An audit that starts from the
    author's account tends to confirm it.
-3. Fill the format below. Sections marked *(auditor)* carry the auditor's text
-   unchanged. Where you disagree, add your view beneath it, labelled as yours;
-   do not edit or drop the auditor's. The user reads both.
-4. No subagent tool in this environment: write those sections yourself under
-   the heading "self-audited (no independent auditor available)".
+3. Fill the format below. Paste the auditor's report whole, as a quoted block:
+   do not condense, reword or reorder it. The user asked for a view that is not
+   yours, and a summary of it is your selection of what they see. Your own view
+   goes after the block, labelled as yours.
+4. No subagent tool in this environment: write the audit yourself, with the
+   auditor's headings, under "Self-audited (no independent auditor available)".
 
 ## Format
 
@@ -32,11 +33,11 @@ Changed     <age>, <counted lines>        (from the status line)
   analysis  <notebooks, configs>
   record    <decision log, docs>
 
-Outside the charter   (auditor)
-Done when             (auditor)
-Checks                (auditor)
-Claim status          (auditor)
-Could not verify      (auditor)
+Independent audit     the auditor's report, pasted whole as a quoted block
+                      (outside the charter, done when, checks, claim status,
+                      could not verify)
+
+My notes on the audit only where you disagree or can add evidence
 
 For you to decide
   <2-4 real options: merge / split out X / hold for Y>, with a lightly held
@@ -45,9 +46,9 @@ For you to decide
 
 ## What the report settles, and what it does not
 
-- If "Claim status" names a claim the merge would assert, this is not a
+- If the audit's claim status names a claim the merge would assert, this is not a
   code-lane merge: stop and ask. A merge certifies code only.
-- A finding under "Outside the charter" is resolved before the merge: list it as
+- A finding outside the charter is resolved before the merge: list it as
   a ride-along (a few lines, same files, no change in behaviour or analysis) or
   split it out.
 - After the user merges: add one line to the decision log

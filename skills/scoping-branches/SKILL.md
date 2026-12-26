@@ -43,7 +43,7 @@ Start from the fresh trunk with `git fetch origin && git switch --no-track -c <n
 
 ## 3. Ask for a merge: validate and audit
 
-Before asking: run `just check`, call the `branch-auditor` subagent with the branch name only (not your summary), and write the **branch report** — [references/branch-report.md](references/branch-report.md). The auditor's sections go in unchanged; disagreements are listed, not resolved. You propose; the user merges. A project may grant standing authority for code-lane pull requests (nothing outside the charter, green `just check`, no claims) in its `CLAUDE.md`; without that line, ask. After the merge: one line in the decision log, branch deleted, worktree removed.
+Before asking: run `just check`, call the `branch-auditor` subagent with the branch name only (not your summary), and write the **branch report** — [references/branch-report.md](references/branch-report.md). The auditor's report is pasted whole, never condensed; your own view goes beneath it. You propose; the user merges. A project may grant standing authority for code-lane pull requests (nothing outside the charter, green `just check`, no claims) in its `CLAUDE.md`; without that line, ask. After the merge: one line in the decision log, branch deleted, worktree removed.
 
 ## 4. Tag a result: audit the claim
 

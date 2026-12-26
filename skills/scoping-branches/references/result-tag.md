@@ -11,9 +11,10 @@ exploratory result can be tagged as exploratory.
 1. **Checklists.** `checking-robustness` done for the project's inference regime;
    `reporting-results` unit complete.
 2. **Independent audit.** Call the `branch-auditor` subagent in claim mode with
-   the analysis name and nothing else. Its report goes to the user with the
-   proposal, unchanged; add your own view beneath it where you disagree. No
-   subagent tool here: do it yourself and label it "self-audited".
+   the analysis name and nothing else. Paste its report whole, as a quoted
+   block, ahead of your proposal: do not condense or reword it. Your own view
+   goes beneath it, labelled as yours. No subagent tool here: do the audit
+   yourself and label it "self-audited".
 3. **Adjudication.** The decision log holds a dated entry with the user's call:
    `adjudicated by <user>: candidate reading | settled`. A tag never upgrades a
    status; it records the one the user set. No entry: ask, do not tag.
